@@ -1,0 +1,44 @@
+{
+  "record_rules": [
+    {"id": "A1", "desc": "et < st", "type": "sql", "severity": "error",
+     "expr": "ae_time IS NOT NULL AND as_time IS NOT NULL AND ae_time < as_time"},
+    {"id": "A2", "desc": "Missiong aet", "type": "sql", "severity": "error",
+     "expr": "is_valid=1 AND ae_time IS NULL"},
+    {"id": "A3", "desc": "Difference between duration and timestamp over thresholds", "type": "sql", "severity": "warn",
+     "expr": "is_valid=1 AND ae_time IS NOT NULL AND ABS(duration - (julianday(ae_time)-julianday(as_time))*86400) > MAX(60, 0.05*duration)"},
+    {"id": "A4", "desc": "Invalid status", "type": "sql", "severity": "error",
+     "expr": "status < -1 OR status > 3"},
+    {"id": "A5", "desc": "Completed but v=0 while duration > 5 Min", "type": "sql", "severity": "warn",
+     "expr": "status=0 AND volume=0 AND duration > 300"},
+    {"id": "A6", "desc": "Without Begin but end", "type": "sql", "severity": "warn",
+     "expr": "status IN (-1,1,2,3) AND ae_time IS NOT NULL"}
+  ],
+  "batch_rules": [
+    {"id": "B3", "desc": "duplicated rid between b1 and b2", "type": "intersection",
+     "col_a": "rid", "filter_a": "source_table='b1'",
+     "col_b": "rid", "filter_b": "source_table='b2'",
+     "severity": "error"},
+    {"id": "B6", "desc": "Abnoraml over thresholds", "type": "ratio", "severity": "warn",
+     "numerator": "is_valid=1 AND (et_missing=1 OR duration_mismatch=1)",
+     "denominator": "is_valid=1", "threshold": 0.01},
+    {"id": "B7", "desc": "Error increased abnormally", "type": "ratio", "severity": "warn",
+     "numerator": "is_valid=0", "denominator": "1=1", "threshold": 0.5},
+    {"id": "B8", "desc": "trigger exists values not in (0, 1)", "type": "sql", "severity": "error",
+     "expr": "trigger NOT IN (0,1)"}
+  ],
+  "anomaly_detection": {
+    "enabled": true,
+    "window_days": 7,
+    "sigma_threshold": 3.0,
+    "distribution_diff_threshold": 0.2,
+    "block_on_anomaly": true,
+    "block_metrics": ["row_count"],
+    "metrics": [
+      {"name": "row_count", "desc": "Snapshot total rows", "type": "count"},
+      {"name": "null_rate_et", "desc": "ae_time null rate", "type": "null_rate", "column": "ae_time"},
+      {"name": "null_rate_volume", "desc": "volume null rate", "type": "null_rate", "column": "volume"},
+      {"name": "status_dist", "desc": "status dist diff", "type": "distribution", "column": "status"},
+      {"name": "trigger_dist", "desc": "trigger dist diff", "type": "distribution", "column": "trigger"}
+    ]
+  }
+}
