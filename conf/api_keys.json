@@ -1,0 +1,5 @@
+{
+  "keys": {
+    "dev_key_001": {"name": "dev", "rate_limit_per_min": 120}
+  }
+}
