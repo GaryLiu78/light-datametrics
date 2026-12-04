@@ -1,0 +1,40 @@
+{
+  "databases": [
+    {
+      "lib": 1,
+      "ssh_host": 
+      "ssh_user": 
+      "ssh_key": 
+      "conn_str": 
+      "record_table_pattern": "db1{tbl:02d}",
+      "delete_table_pattern": "db2{tbl:02d}",
+      "table_count": 10,
+      "record_time_type": "varchar",
+      "delete_time_type": "date"
+    },
+    {
+      "lib": 2,
+      "ssh_host": 
+      "ssh_user": 
+      "ssh_key": 
+      "conn_str": 
+      "record_table_pattern": "db1{tbl:02d}",
+      "delete_table_pattern": "db2{tbl:02d}",
+      "table_count": 10,
+      "record_time_type": "varchar",
+      "delete_time_type": "date"
+    }
+  ],
+  "columns": ["rid","as_time","ae_time","status","duration","volume","cid","pid","trigger"],
+  "column_map": {
+    "rid": "ID",
+    "as_time": "AST",
+    "ae_time": "AET",
+    "status": "STA",
+    "duration": "DUR",
+    "volume": "VoL",
+    "cid": "CID",
+    "pid": "PID",
+    "trigger": "TRIGER"
+  }
+}
